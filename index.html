@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Now Page ✨</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fdf6f9;
+      color: #1f2937;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    h1 { text-align: center; color: #7c3aed; }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    h2 { margin-top: 0; color: #ec4899; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .add-box { display: flex; gap: 8px; margin-top: 12px; }
+    input {
+      flex: 1; padding: 8px 12px;
+      border: 1px solid #d1d5db; border-radius: 8px;
+    }
+    button {
+      background: #7c3aed; color: white; border: none;
+      padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CHANGE THE TITLE BELOW TO HER NAME -->
+  <h1>✨ My "Now" Page ✨</h1>
+
+  <!-- SECTION 1: WORKING ON -->
+  <div class="card">
+    <h2>🚀 What I'm Working On</h2>
+    <ul id="list-working">
+      <!-- TYPE NEW PERMANENT ITEMS BELOW THIS LINE -->
+      <li>Building my first webpage!</li>
+    </ul>
+    <div class="add-box">
+      <input id="input-working" placeholder="Quick-add a project..." />
+      <button onclick="addNote('working')">+ Add</button>
+    </div>
+  </div>
+
+  <!-- SECTION 2: LEARNING -->
+  <div class="card">
+    <h2>🧠 What I'm Learning</h2>
+    <ul id="list-learning">
+      <!-- TYPE NEW PERMANENT ITEMS BELOW THIS LINE -->
+      <li>How HTML webpages work</li>
+    </ul>
+    <div class="add-box">
+      <input id="input-learning" placeholder="Quick-add something learned..." />
+      <button onclick="addNote('learning')">+ Add</button>
+    </div>
+  </div>
+
+  <!-- SECTION 3: BOOKS & SHOWS -->
+  <div class="card">
+    <h2>📚 Books & Shows I'm Enjoying</h2>
+    <ul id="list-enjoying">
+      <!-- TYPE NEW PERMANENT ITEMS BELOW THIS LINE -->
+      <li>Harry Potter</li>
+    </ul>
+    <div class="add-box">
+      <input id="input-enjoying" placeholder="Quick-add a book or show..." />
+      <button onclick="addNote('enjoying')">+ Add</button>
+    </div>
+  </div>
+
+  <script>
+    ['working', 'learning', 'enjoying'].forEach(sec => {
+      const saved = JSON.parse(localStorage.getItem('now_' + sec)) || [];
+      saved.forEach(text => showNote(sec, text));
+    });
+
+    function addNote(sec) {
+      const input = document.getElementById('input-' + sec);
+      if (!input.value.trim()) return;
+      const saved = JSON.parse(localStorage.getItem('now_' + sec)) || [];
+      saved.push(input.value.trim());
+      localStorage.setItem('now_' + sec, JSON.stringify(saved));
+      showNote(sec, input.value.trim());
+      input.value = '';
+    }
+
+    function showNote(sec, text) {
+      const li = document.createElement('li');
+      li.textContent = text;
+      document.getElementById('list-' + sec).appendChild(li);
+    }
+  </script>
+
+</body>
+</html>
