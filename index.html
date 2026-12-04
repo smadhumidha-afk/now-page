@@ -3,102 +3,680 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Now Page ✨</title>
+  <title>Kharthigashree's Study & Homework Scrapbook ✨</title>
   <style>
+    :root {
+      --bg: #fffaf5;
+      --mint: #e6f9f0;
+      --mint-border: #6ee7b7;
+      --peach: #ffedd5;
+      --peach-border: #fdba74;
+      --lavender: #f3e8ff;
+      --lavender-border: #d8b4fe;
+      --pink: #fce7f3;
+      --pink-border: #f9a8d4;
+      --text: #374151;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #fdf6f9;
-      color: #1f2937;
-      max-width: 680px;
-      margin: 40px auto;
-      padding: 0 16px;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#e5e7eb 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--text);
+      padding: 28px 16px 64px;
+      line-height: 1.5;
     }
-    h1 { text-align: center; color: #7c3aed; }
-    .card {
-      background: white;
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Scrapbook Header */
+    header {
+      background: #ffffff;
+      border: 3px dashed var(--pink-border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 1.95rem;
+      color: #9333ea;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .tracker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sticker-badge {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mood-select {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--lavender-border);
+      background: var(--lavender);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #6b21a8;
+      cursor: pointer;
+    }
+
+    /* 3-Column Scrapbook Grid */
+    .board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sticky-note {
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 4px 8px 18px rgba(0, 0, 0, 0.06);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .sticky-note:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+
+    .note-mint {
+      background: var(--mint);
+      border: 2.5px dashed var(--mint-border);
+      transform: rotate(-0.7deg);
+    }
+
+    .note-peach {
+      background: var(--peach);
+      border: 2.5px dashed var(--peach-border);
+      transform: rotate(0.6deg);
+    }
+
+    .note-lavender {
+      background: var(--lavender);
+      border: 2.5px dashed var(--lavender-border);
+      transform: rotate(-0.5deg);
+    }
+
+    /* Washi Tape Accent */
+    .tape {
+      width: 90px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.65);
+      border-left: 2px dotted rgba(0,0,0,0.12);
+      border-right: 2px dotted rgba(0,0,0,0.12);
+      margin: -32px auto 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .sticky-note h2 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Inputs & Buttons */
+    .form-box {
+      background: rgba(255, 255, 255, 0.82);
+      padding: 12px;
       border-radius: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .file-label {
+      display: inline-block;
+      background: #fff7ed;
+      border: 1.5px dashed #fb923c;
+      color: #c2410c;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .file-label input { display: none; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    .btn-mint { background: #059669; }
+    .btn-peach { background: #ea580c; }
+    .btn-lavender { background: #7c3aed; }
+    .btn:hover { opacity: 0.92; }
+
+    /* Cards Inside Each Column */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tag-pill {
+      font-size: 0.74rem;
+      font-weight: bold;
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .tag-subject { background: #d1fae5; color: #065f46; }
+    .tag-done { background: #dcfce7; color: #166534; }
+    .tag-pending { background: #fef3c7; color: #92400e; }
+    .tag-source { background: #ede9fe; color: #5b21b6; }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #ef4444;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .entry-title {
+      font-weight: bold;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .entry-body {
+      font-size: 0.88rem;
+      color: #4b5563;
+      white-space: pre-wrap;
+    }
+
+    .hw-photo {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 2px solid #fed7aa;
+      cursor: zoom-in;
+    }
+
+    .hw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .mini-btn {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+    }
+
+    .mini-btn.checked {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+
+    /* Fullscreen Photo Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
       padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     }
-    h2 { margin-top: 0; color: #ec4899; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
-    .add-box { display: flex; gap: 8px; margin-top: 12px; }
-    input {
-      flex: 1; padding: 8px 12px;
-      border: 1px solid #d1d5db; border-radius: 8px;
+
+    .modal img {
+      max-width: 95%;
+      max-height: 90vh;
+      border-radius: 14px;
+      border: 4px solid white;
     }
-    button {
-      background: #7c3aed; color: white; border: none;
-      padding: 8px 16px; border-radius: 8px; cursor: pointer;
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .backup-btn {
+      background: #ffffff;
+      border: 2px dashed #9ca3af;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- CHANGE THE TITLE BELOW TO HER NAME -->
-  <h1>✨ My "Now" Page ✨</h1>
+  <div class="container">
+    <header>
+      <h1>🌸 Kharthigashree's Study & Homework Scrapbook 🌸</h1>
+      <p>Term Topics • Daily Homework Proof • AI & Web Discovery Notes</p>
 
-  <!-- SECTION 1: WORKING ON -->
-  <div class="card">
-    <h2>🚀 What I'm Working On</h2>
-    <ul id="list-working">
-      <!-- TYPE NEW PERMANENT ITEMS BELOW THIS LINE -->
-      <li>Building my first webpage!</li>
-    </ul>
-    <div class="add-box">
-      <input id="input-working" placeholder="Quick-add a project..." />
-      <button onclick="addNote('working')">+ Add</button>
+      <div class="tracker-bar">
+        <span class="sticker-badge" id="hw-counter">⭐ Homework Completed: 0</span>
+        <span class="sticker-badge" id="topic-counter">📚 Term Topics: 0</span>
+        <select class="mood-select" id="mood-picker" onchange="saveMood()">
+          <option value="😊 Feeling Happy & Ready!">Mood: 😊 Happy & Ready!</option>
+          <option value="🤓 Super Focused Mode">Mood: 🤓 Super Focused</option>
+          <option value="🎨 Creative & Curious">Mood: 🎨 Creative & Curious</option>
+          <option value="😴 Need a Snack Break">Mood: 😴 Need a Break</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="board">
+
+      <!-- =========================================================
+           COLUMN 1: TERM SUBJECTS & TOPICS
+           ========================================================= -->
+      <section class="sticky-note note-mint">
+        <div class="tape"></div>
+        <h2>📚 Term Subjects & Topics</h2>
+        <p class="sub-hint">All subjects & chapters being learned this term.</p>
+
+        <div class="form-box">
+          <input type="text" id="subj-name" placeholder="Subject (e.g., Science, Maths, English)" />
+          <input type="text" id="subj-topic" placeholder="Topic / Chapter (e.g., Fractions, Solar System)" />
+          <button class="btn btn-mint" onclick="addTopic()">+ Add Term Topic</button>
+        </div>
+
+        <div class="item-list" id="list-topics">
+          <!-- PARENTS/DAUGHTER CAN ALSO ADD PERMANENT HTML TOPICS BELOW -->
+          <div class="entry-card">
+            <div class="entry-header">
+              <span class="tag-pill tag-subject">📌 Maths</span>
+            </div>
+            <div class="entry-title">Fractions & Decimals</div>
+            <div class="entry-body">Term 2 Core Chapter</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           COLUMN 2: DAILY HOMEWORK + PHOTO EVIDENCE
+           ========================================================= -->
+      <section class="sticky-note note-peach">
+        <div class="tape"></div>
+        <h2>📸 Daily Homework & Proof</h2>
+        <p class="sub-hint">Add homework, snap a photo after finishing, and mark done!</p>
+
+        <div class="form-box">
+          <input type="text" id="hw-title" placeholder="Homework task (e.g., Science Worksheet Pg 14)" />
+          <label class="file-label">
+            📷 Attach Completed Homework Photo (Optional)
+            <input type="file" id="hw-file" accept="image/*" capture="environment" onchange="previewFileName()" />
+          </label>
+          <span id="file-chosen" style="font-size:0.78rem; color:#9a3412; text-align:center;"></span>
+          <button class="btn btn-peach" onclick="addHomework()">+ Save Homework Entry</button>
+        </div>
+
+        <div class="item-list" id="list-homework"></div>
+      </section>
+
+      <!-- =========================================================
+           COLUMN 3: AI & WEBSITE RESEARCH NOTES
+           ========================================================= -->
+      <section class="sticky-note note-lavender">
+        <div class="tape"></div>
+        <h2>🤖 AI & Web Research Notes</h2>
+        <p class="sub-hint">Save helpful explanations, facts, or links from AI & websites.</p>
+
+        <div class="form-box">
+          <input type="text" id="note-source" placeholder="Source (e.g., Gemini AI, Wikipedia, National Geographic)" />
+          <input type="text" id="note-topic" placeholder="Topic / Question asked" />
+          <textarea id="note-content" placeholder="Paste or type what you learned here..."></textarea>
+          <button class="btn btn-lavender" onclick="addResearchNote()">+ Save Research Note</button>
+        </div>
+
+        <div class="item-list" id="list-notes"></div>
+      </section>
+
     </div>
+
+    <footer>
+      <div>Tap any homework photo to view it full-screen 🔍</div>
+      <button class="backup-btn" onclick="exportBackup()">💾 Download Study Backup (.json)</button>
+    </footer>
   </div>
 
-  <!-- SECTION 2: LEARNING -->
-  <div class="card">
-    <h2>🧠 What I'm Learning</h2>
-    <ul id="list-learning">
-      <!-- TYPE NEW PERMANENT ITEMS BELOW THIS LINE -->
-      <li>How HTML webpages work</li>
-    </ul>
-    <div class="add-box">
-      <input id="input-learning" placeholder="Quick-add something learned..." />
-      <button onclick="addNote('learning')">+ Add</button>
-    </div>
-  </div>
-
-  <!-- SECTION 3: BOOKS & SHOWS -->
-  <div class="card">
-    <h2>📚 Books & Shows I'm Enjoying</h2>
-    <ul id="list-enjoying">
-      <!-- TYPE NEW PERMANENT ITEMS BELOW THIS LINE -->
-      <li>Harry Potter</li>
-    </ul>
-    <div class="add-box">
-      <input id="input-enjoying" placeholder="Quick-add a book or show..." />
-      <button onclick="addNote('enjoying')">+ Add</button>
-    </div>
+  <!-- Fullscreen Image Viewer -->
+  <div class="modal" id="photo-modal" onclick="this.style.display='none'">
+    <img id="modal-img" src="" alt="Homework Evidence" />
   </div>
 
   <script>
-    ['working', 'learning', 'enjoying'].forEach(sec => {
-      const saved = JSON.parse(localStorage.getItem('now_' + sec)) || [];
-      saved.forEach(text => showNote(sec, text));
+    // Load saved data on startup
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedMood = localStorage.getItem('ks_mood');
+      if (savedMood) document.getElementById('mood-picker').value = savedMood;
+
+      renderTopics();
+      renderHomework();
+      renderNotes();
     });
 
-    function addNote(sec) {
-      const input = document.getElementById('input-' + sec);
-      if (!input.value.trim()) return;
-      const saved = JSON.parse(localStorage.getItem('now_' + sec)) || [];
-      saved.push(input.value.trim());
-      localStorage.setItem('now_' + sec, JSON.stringify(saved));
-      showNote(sec, input.value.trim());
-      input.value = '';
+    function saveMood() {
+      localStorage.setItem('ks_mood', document.getElementById('mood-picker').value);
     }
 
-    function showNote(sec, text) {
-      const li = document.createElement('li');
-      li.textContent = text;
-      document.getElementById('list-' + sec).appendChild(li);
+    // ---------- 1. TERM TOPICS ----------
+    function addTopic() {
+      const subject = document.getElementById('subj-name').value.trim();
+      const topic = document.getElementById('subj-topic').value.trim();
+      if (!subject || !topic) return;
+
+      const list = JSON.parse(localStorage.getItem('ks_topics')) || [];
+      list.unshift({ subject, topic, date: new Date().toLocaleDateString() });
+      localStorage.setItem('ks_topics', JSON.stringify(list));
+
+      document.getElementById('subj-name').value = '';
+      document.getElementById('subj-topic').value = '';
+      renderTopics();
+    }
+
+    function renderTopics() {
+      const container = document.getElementById('list-topics');
+      // Keep permanent HTML starter card, remove dynamic ones before re-rendering
+      container.querySelectorAll('.dynamic-topic').forEach(el => el.remove());
+
+      const list = JSON.parse(localStorage.getItem('ks_topics')) || [];
+      document.getElementById('topic-counter').textContent = `📚 Term Topics: ${list.length + 1}`;
+
+      list.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'entry-card dynamic-topic';
+        div.innerHTML = `
+          <div class="entry-header">
+            <span class="tag-pill tag-subject">📘 ${escapeHTML(item.subject)}</span>
+            <button class="delete-btn" onclick="deleteItem('ks_topics', ${index}, renderTopics)">✕</button>
+          </div>
+          <div class="entry-title">${escapeHTML(item.topic)}</div>
+          <div class="entry-body" style="font-size:0.76rem; color:#9ca3af;">Added: ${item.date}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // ---------- 2. HOMEWORK + PHOTO COMPRESSION ----------
+    function previewFileName() {
+      const file = document.getElementById('hw-file').files[0];
+      document.getElementById('file-chosen').textContent = file ? `Selected: ${file.name}` : '';
+    }
+
+    function addHomework() {
+      const title = document.getElementById('hw-title').value.trim();
+      const fileInput = document.getElementById('hw-file');
+      if (!title) return;
+
+      const saveEntry = (photoDataUrl) => {
+        const list = JSON.parse(localStorage.getItem('ks_homework')) || [];
+        list.unshift({
+          title,
+          date: new Date().toLocaleDateString(),
+          done: Boolean(photoDataUrl),
+          photo: photoDataUrl || null
+        });
+        try {
+          localStorage.setItem('ks_homework', JSON.stringify(list));
+        } catch (e) {
+          alert('Browser photo storage is full! Download a backup and clear older photos.');
+          return;
+        }
+        document.getElementById('hw-title').value = '';
+        fileInput.value = '';
+        document.getElementById('file-chosen').textContent = '';
+        renderHomework();
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImage(fileInput.files[0], 800, 0.72, saveEntry);
+      } else {
+        saveEntry(null);
+      }
+    }
+
+    // Attach or replace a photo AFTER completing an existing homework task
+    function attachProofPhoto(index, inputEl) {
+      if (!inputEl.files || !inputEl.files[0]) return;
+      compressImage(inputEl.files[0], 800, 0.72, (photoDataUrl) => {
+        const list = JSON.parse(localStorage.getItem('ks_homework')) || [];
+        list[index].photo = photoDataUrl;
+        list[index].done = true;
+        try {
+          localStorage.setItem('ks_homework', JSON.stringify(list));
+          renderHomework();
+        } catch (e) {
+          alert('Storage full! Please download a backup and delete older entries.');
+        }
+      });
+    }
+
+    function toggleHomeworkDone(index) {
+      const list = JSON.parse(localStorage.getItem('ks_homework')) || [];
+      list[index].done = !list[index].done;
+      localStorage.setItem('ks_homework', JSON.stringify(list));
+      renderHomework();
+    }
+
+    function renderHomework() {
+      const container = document.getElementById('list-homework');
+      container.innerHTML = '';
+      const list = JSON.parse(localStorage.getItem('ks_homework')) || [];
+
+      const doneCount = list.filter(x => x.done).length;
+      document.getElementById('hw-counter').textContent = `⭐ Homework Completed: ${doneCount}/${list.length}`;
+
+      list.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'entry-card';
+        div.innerHTML = `
+          <div class="entry-header">
+            <span class="tag-pill ${item.done ? 'tag-done' : 'tag-pending'}">
+              ${item.done ? '✅ Completed' : '⏳ To Do'} • ${item.date}
+            </span>
+            <button class="delete-btn" onclick="deleteItem('ks_homework', ${index}, renderHomework)">✕</button>
+          </div>
+          <div class="entry-title">${escapeHTML(item.title)}</div>
+          ${item.photo ? `<img class="hw-photo" src="${item.photo}" alt="Homework proof" onclick="openPhoto('${item.photo}')" />` : ''}
+          <div class="hw-actions">
+            <button class="mini-btn ${item.done ? 'checked' : ''}" onclick="toggleHomeworkDone(${index})">
+              ${item.done ? '✔ Marked Done' : 'Mark Done'}
+            </button>
+            <label class="mini-btn" style="cursor:pointer;">
+              📷 ${item.photo ? 'Replace Photo' : 'Upload Proof Photo'}
+              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="attachProofPhoto(${index}, this)" />
+            </label>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // ---------- 3. AI & WEBSITE RESEARCH NOTES ----------
+    function addResearchNote() {
+      const source = document.getElementById('note-source').value.trim() || 'Web / AI';
+      const topic = document.getElementById('note-topic').value.trim();
+      const content = document.getElementById('note-content').value.trim();
+      if (!topic || !content) return;
+
+      const list = JSON.parse(localStorage.getItem('ks_notes')) || [];
+      list.unshift({ source, topic, content, date: new Date().toLocaleDateString() });
+      localStorage.setItem('ks_notes', JSON.stringify(list));
+
+      document.getElementById('note-source').value = '';
+      document.getElementById('note-topic').value = '';
+      document.getElementById('note-content').value = '';
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const container = document.getElementById('list-notes');
+      container.innerHTML = '';
+      const list = JSON.parse(localStorage.getItem('ks_notes')) || [];
+
+      list.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'entry-card';
+        div.innerHTML = `
+          <div class="entry-header">
+            <span class="tag-pill tag-source">✨ ${escapeHTML(item.source)}</span>
+            <button class="delete-btn" onclick="deleteItem('ks_notes', ${index}, renderNotes)">✕</button>
+          </div>
+          <div class="entry-title">${escapeHTML(item.topic)}</div>
+          <div class="entry-body">${escapeHTML(item.content)}</div>
+          <div style="font-size:0.74rem; color:#9ca3af; margin-top:6px;">Saved: ${item.date}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // ---------- HELPERS ----------
+    function deleteItem(key, index, renderFn) {
+      const list = JSON.parse(localStorage.getItem(key)) || [];
+      list.splice(index, 1);
+      localStorage.setItem(key, JSON.stringify(list));
+      renderFn();
+    }
+
+    function openPhoto(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('photo-modal').style.display = 'flex';
+    }
+
+    function compressImage(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportBackup() {
+      const data = {
+        topics: JSON.parse(localStorage.getItem('ks_topics') || '[]'),
+        homework: JSON.parse(localStorage.getItem('ks_homework') || '[]'),
+        notes: JSON.parse(localStorage.getItem('ks_notes') || '[]')
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kharthigashree-study-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
     }
   </script>
 
